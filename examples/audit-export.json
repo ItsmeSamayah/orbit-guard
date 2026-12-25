@@ -1,0 +1,57 @@
+{
+  "envelopes": [
+    {
+      "name": "research-agent",
+      "daily_cap_xlm": "50",
+      "per_payment_cap_xlm": "20",
+      "allowlist": [
+        "GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF"
+      ],
+      "auto_approve_under_xlm": "5"
+    }
+  ],
+  "intents": [
+    {
+      "id": 1,
+      "envelope": "research-agent",
+      "destination": "GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF",
+      "amount": "3",
+      "task_id": "research-001",
+      "idempotency_key": "demo-pay-001",
+      "memo": "orbit-guard demo",
+      "asset": "native",
+      "status": "paid",
+      "tx_hash": "fe14a4dc9d67c30e0172c5934d77120bb88d292602b4ce123a518f88d55d867d",
+      "preflight": "{\"intent\": {\"envelope\": \"research-agent\", \"destination\": \"GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF\", \"amount_xlm\": \"3\", \"task_id\": \"research-001\", \"idempotency_key\": \"demo-pay-001\", \"memo\": \"orbit-guard demo\", \"asset\": \"native\"}, \"passed\": true, \"checks\": [{\"name\": \"network\", \"passed\": true, \"detail\": \"network=testnet (Orbit Guard v1 pays on testnet only)\"}, {\"name\": \"envelope\", \"passed\": true, \"detail\": \"envelope 'research-agent' found\"}, {\"name\": \"amount\", \"passed\": true, \"detail\": \"amount=3 XLM must be > 0\"}, {\"name\": \"destination_format\", \"passed\": true, \"detail\": \"destination is a valid Stellar public key\"}, {\"name\": \"destination_exists\", \"passed\": true, \"detail\": \"destination account exists on testnet\"}, {\"name\": \"trustline\", \"passed\": true, \"detail\": \"native XLM needs no trustline\"}, {\"name\": \"per_payment_cap\", \"passed\": true, \"detail\": \"3 XLM vs per-payment cap 20 XLM\"}, {\"name\": \"daily_cap\", \"passed\": true, \"detail\": \"spent today 0 + 3 vs daily cap 50 XLM\"}, {\"name\": \"allowlist\", \"passed\": true, \"detail\": \"destination is allowlisted\"}, {\"name\": \"balance\", \"passed\": true, \"detail\": \"source balance 10000.0000000 XLM, need amount+fee+reserve = 4.00001 XLM\"}, {\"name\": \"task_id\", \"passed\": true, \"detail\": \"task_id 'research-001' format\"}, {\"name\": \"idempotency_key\", \"passed\": true, \"detail\": \"key 'demo-pay-001' unused\"}, {\"name\": \"memo\", \"passed\": true, \"detail\": \"memo 16/28 bytes\"}]}",
+      "created": "2026-12-25 03:58:31"
+    },
+    {
+      "id": 2,
+      "envelope": "research-agent",
+      "destination": "GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF",
+      "amount": "25",
+      "task_id": "research-002",
+      "idempotency_key": "demo-pay-002",
+      "memo": "",
+      "asset": "native",
+      "status": "refused",
+      "tx_hash": null,
+      "preflight": "{\"intent\": {\"envelope\": \"research-agent\", \"destination\": \"GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF\", \"amount_xlm\": \"25\", \"task_id\": \"research-002\", \"idempotency_key\": \"demo-pay-002\", \"memo\": \"\", \"asset\": \"native\"}, \"passed\": false, \"checks\": [{\"name\": \"network\", \"passed\": true, \"detail\": \"network=testnet (Orbit Guard v1 pays on testnet only)\"}, {\"name\": \"envelope\", \"passed\": true, \"detail\": \"envelope 'research-agent' found\"}, {\"name\": \"amount\", \"passed\": true, \"detail\": \"amount=25 XLM must be > 0\"}, {\"name\": \"destination_format\", \"passed\": true, \"detail\": \"destination is a valid Stellar public key\"}, {\"name\": \"destination_exists\", \"passed\": true, \"detail\": \"destination account exists on testnet\"}, {\"name\": \"trustline\", \"passed\": true, \"detail\": \"native XLM needs no trustline\"}, {\"name\": \"per_payment_cap\", \"passed\": false, \"detail\": \"25 XLM vs per-payment cap 20 XLM\"}, {\"name\": \"daily_cap\", \"passed\": true, \"detail\": \"spent today 3 + 25 vs daily cap 50 XLM\"}, {\"name\": \"allowlist\", \"passed\": true, \"detail\": \"destination is allowlisted\"}, {\"name\": \"balance\", \"passed\": true, \"detail\": \"source balance 9996.9999900 XLM, need amount+fee+reserve = 26.00001 XLM\"}, {\"name\": \"task_id\", \"passed\": true, \"detail\": \"task_id 'research-002' format\"}, {\"name\": \"idempotency_key\", \"passed\": true, \"detail\": \"key 'demo-pay-002' unused\"}, {\"name\": \"memo\", \"passed\": true, \"detail\": \"memo 0/28 bytes\"}]}",
+      "created": "2026-12-25 03:58:49"
+    },
+    {
+      "id": 3,
+      "envelope": "research-agent",
+      "destination": "GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF",
+      "amount": "2",
+      "task_id": "research-003",
+      "idempotency_key": "demo-pay-003",
+      "memo": "orbit-guard demo 2",
+      "asset": "native",
+      "status": "paid",
+      "tx_hash": "65a813a00920d5465c006568af3059d3cff7412d5f08b90e7ad70164aadf46b5",
+      "preflight": "{\"intent\": {\"envelope\": \"research-agent\", \"destination\": \"GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF\", \"amount_xlm\": \"2\", \"task_id\": \"research-003\", \"idempotency_key\": \"demo-pay-003\", \"memo\": \"orbit-guard demo 2\", \"asset\": \"native\"}, \"passed\": true, \"checks\": [{\"name\": \"network\", \"passed\": true, \"detail\": \"network=testnet (Orbit Guard v1 pays on testnet only)\"}, {\"name\": \"envelope\", \"passed\": true, \"detail\": \"envelope 'research-agent' found\"}, {\"name\": \"amount\", \"passed\": true, \"detail\": \"amount=2 XLM must be > 0\"}, {\"name\": \"destination_format\", \"passed\": true, \"detail\": \"destination is a valid Stellar public key\"}, {\"name\": \"destination_exists\", \"passed\": true, \"detail\": \"destination account exists on testnet\"}, {\"name\": \"trustline\", \"passed\": true, \"detail\": \"native XLM needs no trustline\"}, {\"name\": \"per_payment_cap\", \"passed\": true, \"detail\": \"2 XLM vs per-payment cap 20 XLM\"}, {\"name\": \"daily_cap\", \"passed\": true, \"detail\": \"spent today 3 + 2 vs daily cap 50 XLM\"}, {\"name\": \"allowlist\", \"passed\": true, \"detail\": \"destination is allowlisted\"}, {\"name\": \"balance\", \"passed\": true, \"detail\": \"source balance 9996.9999900 XLM, need amount+fee+reserve = 3.00001 XLM\"}, {\"name\": \"task_id\", \"passed\": true, \"detail\": \"task_id 'research-003' format\"}, {\"name\": \"idempotency_key\", \"passed\": true, \"detail\": \"key 'demo-pay-003' unused\"}, {\"name\": \"memo\", \"passed\": true, \"detail\": \"memo 18/28 bytes\"}]}",
+      "created": "2026-12-25 03:58:52"
+    }
+  ]
+}

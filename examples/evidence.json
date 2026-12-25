@@ -1,0 +1,10 @@
+{
+  "network": "Stellar testnet",
+  "treasury": "GACKOFLNCOAMA43YUU7XJYLM2VHWU3VSZXX6CXFXRGZPJAUQ4FNNX33W",
+  "merchant": "GCL4RWONC65E5ZXTH3PX57HA6WD6BFMXU3R2NQWKEFTOURTTMOAWXDUF",
+  "treasury_funding_tx": "769e8e724cce3c6d547ce8c72c917d684d16db4bb1913edeaea1567bde61c0a9",
+  "merchant_funding_tx": "cd87fed6157a5a6193ea168a7cfca490779e0d06d93e912b7c5946c2d3c27f51",
+  "payment_1_tx": "fe14a4dc9d67c30e0172c5934d77120bb88d292602b4ce123a518f88d55d867d",
+  "payment_2_tx": "65a813a00920d5465c006568af3059d3cff7412d5f08b90e7ad70164aadf46b5",
+  "note": "All four verified successful=true on Horizon testnet 2026-12-25. Public keys and hashes only; no secrets."
+}
