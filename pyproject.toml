@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "orbit-guard"
+version = "1.0.0"
+description = "Preflight + budget envelopes for agent payments on Stellar"
+requires-python = ">=3.10"
+dependencies = ["stellar-sdk>=10,<12"]
+[project.scripts]
+orbit-guard = "orbit_guard.cli:main"
+[tool.setuptools]
+packages = ["orbit_guard"]
