@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, urllib.request, urllib.error
+import http.client, json, time, urllib.request, urllib.error
 from decimal import Decimal
 
 HORIZON = "https://horizon-testnet.stellar.org"
@@ -7,8 +7,17 @@ FRIENDBOT = "https://friendbot.stellar.org"
 
 def _get(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": "orbit-guard/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError:
+            raise
+        except (http.client.IncompleteRead, http.client.RemoteDisconnected,
+                TimeoutError, ConnectionError, urllib.error.URLError):
+            if attempt == 5:
+                raise
+            time.sleep(1.5 * (attempt + 1))
 
 def account(public_key):
     """Return Horizon account dict, or None if the account does not exist."""
@@ -45,8 +54,8 @@ def pay_native(secret: str, destination: str, amount_xlm: str, memo: str = "") -
     server = Server(HORIZON)
     source = server.load_account(kp.public_key)
     builder = (TransactionBuilder(source_account=source,
-                                  network_passphrase=Network.TESTNET_NETWORK_PASSPHRASE,
-                                  base_fee=100)
+               network_passphrase=Network.TESTNET_NETWORK_PASSPHRASE,
+               base_fee=100)
                .append_payment_op(destination=destination, asset=Asset.native(),
                                   amount=str(amount_xlm)))
     if memo:
